@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facing Pickled</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f0f0f;
+  --bg-card: #1a1a1a;
+  --text: #e8e8e8;
+  --text-muted: #888;
+  --accent: #6c5ce7;
+  --accent-hover: #7f71ed;
+  --border: #2a2a2a;
+  --toggle-bg: #2a2a2a;
+  --toggle-dot: #e8e8e8;
+}
+
+[data-theme="light"] {
+  --bg: #f8f8f8;
+  --bg-card: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #777;
+  --accent: #6c5ce7;
+  --accent-hover: #5a4bd1;
+  --border: #e0e0e0;
+  --toggle-bg: #ddd;
+  --toggle-dot: #1a1a1a;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  width: 52px;
+  height: 28px;
+  cursor: pointer;
+  position: relative;
+  background: var(--toggle-bg);
+  transition: background 0.3s;
+}
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: var(--toggle-dot);
+  border-radius: 50%;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.theme-toggle.dark::after {
+  transform: translateX(24px);
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 0 60px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 40px 0 80px;
+}
+
+.feature {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.feature h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+footer {
+  text-align: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2rem; }
+  .hero { padding: 60px 0 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Facing Pickled">
+      Facing Pickled
+    </div>
+    <button class="theme-toggle dark" id="themeToggle" aria-label="Changer le thème"></button>
+  </header>
+
+  <section class="hero">
+    <h1>Bienvenue chez Facing Pickled</h1>
+    <p>Nous concevons des expériences digitales uniques, mêlant créativité et technologie pour donner vie à vos projets.</p>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h3>Design sur mesure</h3>
+      <p>Des interfaces pensées pour offrir une expérience utilisateur optimale, adaptées à votre identité.</p>
+    </div>
+    <div class="feature">
+      <h3>Développement moderne</h3>
+      <p>Des solutions techniques robustes et évolutives, bâties avec les technologies les plus récentes.</p>
+    </div>
+    <div class="feature">
+      <h3>Accompagnement</h3>
+      <p>Un suivi personnalisé de la conception à la mise en ligne, pour un résultat à la hauteur de vos attentes.</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Facing Pickled &mdash; Tous droits réservés
+  </footer>
+</div>
+
+<script>
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+toggle.addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  toggle.classList.toggle('dark', next === 'dark');
+});
+</script>
+
+</body>
+</html>
