@@ -1,0 +1,28 @@
+{
+  "lang": "en",
+  "title": "Facing Pickled",
+  "logo": {
+    "alt": "Facing Pickled",
+    "text": "Facing Pickled"
+  },
+  "theme": {
+    "aria": "Switch theme"
+  },
+  "hero": {
+    "title": "Welcome to Facing Pickled",
+    "subtitle": "We craft unique digital experiences, blending creativity and technology to bring your projects to life."
+  },
+  "feature1": {
+    "title": "Custom Design",
+    "desc": "Thoughtfully crafted interfaces designed to deliver an optimal user experience, tailored to your brand."
+  },
+  "feature2": {
+    "title": "Modern Development",
+    "desc": "Robust and scalable technical solutions built with the latest technologies."
+  },
+  "feature3": {
+    "title": "Full Support",
+    "desc": "Personalized guidance from concept to launch, ensuring results that meet your expectations."
+  },
+  "footer": "\u00a9 2026 Facing Pickled \u2014 All rights reserved"
+}

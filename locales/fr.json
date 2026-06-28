@@ -1,0 +1,28 @@
+{
+  "lang": "fr",
+  "title": "Facing Pickled",
+  "logo": {
+    "alt": "Facing Pickled",
+    "text": "Facing Pickled"
+  },
+  "theme": {
+    "aria": "Changer le thème"
+  },
+  "hero": {
+    "title": "Bienvenue chez Facing Pickled",
+    "subtitle": "Nous concevons des expériences digitales uniques, mêlant créativité et technologie pour donner vie à vos projets."
+  },
+  "feature1": {
+    "title": "Design sur mesure",
+    "desc": "Des interfaces pensées pour offrir une expérience utilisateur optimale, adaptées à votre identité."
+  },
+  "feature2": {
+    "title": "Développement moderne",
+    "desc": "Des solutions techniques robustes et évolutives, bâties avec les technologies les plus récentes."
+  },
+  "feature3": {
+    "title": "Accompagnement",
+    "desc": "Un suivi personnalisé de la conception à la mise en ligne, pour un résultat à la hauteur de vos attentes."
+  },
+  "footer": "\u00a9 2026 Facing Pickled \u2014 Tous droits r\u00e9serv\u00e9s"
+}

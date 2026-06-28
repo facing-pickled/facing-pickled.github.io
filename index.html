@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark" data-i18n-lang="lang">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Facing Pickled</title>
+<title data-i18n="title">Facing Pickled</title>
 <link rel="icon" type="image/png" href="logo.png">
 <style>
 *, *::before, *::after {
@@ -100,6 +100,22 @@ header {
   transform: translateX(24px);
 }
 
+.lang-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lang-btn:hover {
+  background: var(--bg-card);
+}
+
 .hero {
   text-align: center;
   padding: 100px 0 60px;
@@ -168,38 +184,42 @@ footer {
 <div class="container">
   <header>
     <div class="logo">
-      <img src="logo.png" alt="Facing Pickled">
-      Facing Pickled
+      <img src="logo.png" alt="Facing Pickled" data-i18n-alt="logo.alt">
+      <span data-i18n="logo.text">Facing Pickled</span>
     </div>
-    <button class="theme-toggle dark" id="themeToggle" aria-label="Changer le thème"></button>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="lang-btn" id="langToggle">FR</button>
+      <button class="theme-toggle dark" id="themeToggle" data-i18n-aria="theme.aria" aria-label="Changer le thème"></button>
+    </div>
   </header>
 
   <section class="hero">
-    <h1>Bienvenue chez Facing Pickled</h1>
-    <p>Nous concevons des expériences digitales uniques, mêlant créativité et technologie pour donner vie à vos projets.</p>
+    <h1 data-i18n="hero.title">Bienvenue chez Facing Pickled</h1>
+    <p data-i18n="hero.subtitle">Nous concevons des expériences digitales uniques, mêlant créativité et technologie pour donner vie à vos projets.</p>
   </section>
 
   <section class="features">
     <div class="feature">
-      <h3>Design sur mesure</h3>
-      <p>Des interfaces pensées pour offrir une expérience utilisateur optimale, adaptées à votre identité.</p>
+      <h3 data-i18n="feature1.title">Design sur mesure</h3>
+      <p data-i18n="feature1.desc">Des interfaces pensées pour offrir une expérience utilisateur optimale, adaptées à votre identité.</p>
     </div>
     <div class="feature">
-      <h3>Développement moderne</h3>
-      <p>Des solutions techniques robustes et évolutives, bâties avec les technologies les plus récentes.</p>
+      <h3 data-i18n="feature2.title">Développement moderne</h3>
+      <p data-i18n="feature2.desc">Des solutions techniques robustes et évolutives, bâties avec les technologies les plus récentes.</p>
     </div>
     <div class="feature">
-      <h3>Accompagnement</h3>
-      <p>Un suivi personnalisé de la conception à la mise en ligne, pour un résultat à la hauteur de vos attentes.</p>
+      <h3 data-i18n="feature3.title">Accompagnement</h3>
+      <p data-i18n="feature3.desc">Un suivi personnalisé de la conception à la mise en ligne, pour un résultat à la hauteur de vos attentes.</p>
     </div>
   </section>
 
   <footer>
-    &copy; 2026 Facing Pickled &mdash; Tous droits réservés
+    <span data-i18n="footer">&copy; 2026 Facing Pickled &mdash; Tous droits réservés</span>
   </footer>
 </div>
 
 <script>
+// ---- Theme ----
 const toggle = document.getElementById('themeToggle');
 const html = document.documentElement;
 
@@ -208,6 +228,47 @@ toggle.addEventListener('click', () => {
   html.setAttribute('data-theme', next);
   toggle.classList.toggle('dark', next === 'dark');
 });
+
+// ---- i18n ----
+const langToggle = document.getElementById('langToggle');
+let currentLang = localStorage.getItem('lang') || navigator.language.slice(0, 2);
+
+function getKey(obj, path) {
+  return path.split('.').reduce((acc, key) => acc && acc[key], obj);
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+
+  fetch('locales/' + lang + '.json')
+    .then(r => r.json())
+    .then(dict => {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = getKey(dict, el.getAttribute('data-i18n'));
+        if (val) el.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const val = getKey(dict, el.getAttribute('data-i18n-alt'));
+        if (val) el.setAttribute('alt', val);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const val = getKey(dict, el.getAttribute('data-i18n-aria'));
+        if (val) el.setAttribute('aria-label', val);
+      });
+      document.querySelectorAll('[data-i18n-lang]').forEach(el => {
+        const val = getKey(dict, el.getAttribute('data-i18n-lang'));
+        if (val) el.setAttribute('lang', val);
+      });
+      langToggle.textContent = lang === 'fr' ? 'EN' : 'FR';
+    });
+}
+
+langToggle.addEventListener('click', () => {
+  applyLang(currentLang === 'fr' ? 'en' : 'fr');
+});
+
+applyLang(currentLang);
 </script>
 
 </body>
